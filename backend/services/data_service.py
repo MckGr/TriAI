@@ -35,4 +35,3 @@ def validate_trainings(df):
         errors.append("Są puste wartości w wymaganych kolumnach")
 
     return errors
-

@@ -13,7 +13,7 @@ Jeśli danych brakuje, mówisz to wprost. Nie wymyślasz liczb."""
 
 def ask_trainer(question, context):
     response = client.messages.create(
-        model="claude-sonnet-5-5",
+        model="claude-haiku-5-5",
         max_tokens=1000,
         system=SYSTEM_PROMPT,
         messages=[

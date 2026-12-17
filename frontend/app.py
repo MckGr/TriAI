@@ -1,18 +1,11 @@
 import sys
 from pathlib import Path
-
 import streamlit as st
+from backend.services.data_service import (load_trainings, summary_by_sport, validate_trainings,)
+from ai.llm import ask_trainer
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.append(str(ROOT))
-
-from backend.services.data_service import (
-    load_trainings,
-    summary_by_sport,
-    validate_trainings,
-)
-
-from ai.llm import ask_trainer
 #########################################################
 
 st.set_page_config(page_title="TriCoach AI", layout="wide")
@@ -50,7 +43,7 @@ question = st.text_input(
 if st.button("Zapytaj") and question.strip():
    with st.spinner("Trener analizuje dane ..."):
     try:
-        result = ask_trainer(question, summary.to_string())
+        result = ask_trainer(question)
     except Exception as e:
         st.error(f"Wystąpił błąd: {e}")
     else:
@@ -63,8 +56,4 @@ if st.button("Zapytaj") and question.strip():
         if result.warnings:
             st.markdown("**Ostrzeżenia:**")
             for warning in result.warnings:
-                st.warning(warning)    
-
-
-
-   
+                st.warning(warning)
